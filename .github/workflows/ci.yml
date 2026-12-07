@@ -173,6 +173,14 @@ jobs:
         fi
         dirname "$(nvm which ${{ matrix.node-version }})" >> "$GITHUB_PATH"
 
+    - name: Cache Node.js modules
+      uses: actions/cache@v4
+      with:
+        path: node_modules
+        key: ${{ runner.os }}-node-${{ matrix.node-version }}-modules-${{ hashFiles('package.json') }}
+        restore-keys: |
+          ${{ runner.os }}-node-${{ matrix.node-version }}-modules-
+
     - name: Configure npm
       run: |
         if [[ "$(npm config get package-lock)" == "true" ]]; then
